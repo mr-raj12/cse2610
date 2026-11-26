@@ -10,13 +10,12 @@ when the meta-learner is trained on in-sample predictions.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python eda.py        # data exploration, outlier detection -> results/eda/
-python stacking.py   # the six lab parts -> results/
+python stacking_lab.py > results/run_output.txt
 ```
 
-Both scripts read the CSV directly from `bank+marketing.zip`, the archive as
-downloaded from UCI, so there is nothing to extract. `eda.py` takes a few
-seconds. `stacking.py` takes about three and a half minutes on a 16-core
+The script reads the CSV directly from `bank+marketing.zip`, the archive as
+downloaded from UCI, so there is nothing to extract. It runs the EDA first and
+then the six lab parts, and takes about three and a half minutes on a 16-core
 machine, mostly for the SVM. Every random step is seeded, so the numbers below
 come out the same on every run.
 
@@ -25,7 +24,7 @@ come out the same on every run.
 I used `bank-additional-full.csv`: 41,188 phone-call records with 20 inputs and
 a yes/no target (did the client subscribe to a term deposit). All the plots for
 this section are in `results/eda/`, and the printed checks are in
-`results/eda/eda_output.txt`.
+the first half of `results/run_output.txt`.
 
 **Target.** Only 11.3% of clients said yes, so a model that always says "no"
 already gets 88.7% accuracy. That is why I rely on ROC-AUC and PR-AUC more than
@@ -98,7 +97,7 @@ are learned from the training folds only and nothing leaks from the test set.
 **Encoding and scaling.** After cleaning there are 41,176 rows and 19 features.
 Numeric columns go through a `StandardScaler`, and categorical columns through a
 `OneHotEncoder`. Like the capping, both are part of each model's pipeline (see
-`make_preprocessor` in `data.py`), so every CV fold fits its own preprocessing.
+`make_preprocessor` in `stacking_lab.py`), so every CV fold fits its own preprocessing.
 
 The data is split 80/20 with stratification: 32,940 rows for training and 8,236
 for the test set (928 of them positive). The test set is not used until the
@@ -213,12 +212,11 @@ the AUC and log-loss both rank it lower.
 
 | Path | Contents |
 |---|---|
-| `data.py` | Loading, cleaning, IQR capping and the preprocessing pipeline |
-| `eda.py` | Data exploration, missing values, correlations, outlier detection |
-| `stacking.py` | The six lab parts: OOF stacking, voting, leakage demo, plots |
+| `stacking_lab.py` | All the code: EDA, outlier detection, preprocessing and the six lab parts |
+| `report.pdf`, `report.docx` | Project report: question, key code, results and interpretation |
 | `bank+marketing.zip` | Dataset as downloaded from UCI |
-| `results/eda/` | Nine EDA plots, `outlier_summary.csv` and `eda_output.txt` |
-| `results/run_output.txt` | Console output of the stacking run reported above |
+| `results/eda/` | Nine EDA plots, and `outlier_summary.csv` |
+| `results/run_output.txt` | Console output of the run reported above |
 | `results/test_comparison.csv` | Test-set metrics for all six models |
 | `results/level2_oof_train.csv` | The level-2 training set (OOF predictions + label) |
 | `results/base_model_auc_by_source.csv` | In-sample vs OOF vs test AUC per base model |
