@@ -1,0 +1,12 @@
+ED408 Statistical Machine Learning II Lab
+
+Dataset: [https://archive.ics.uci.edu/dataset/222/bank+marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing?utm_source=chatgpt.com)
+
+**Implement stacking without using the standard stacking estimator.**
+
+1. Train three base models: Logistic Regression, Random Forest and SVM.
+2. Generate out-of-fold predictions using five-fold cross-validation.
+3. Construct a second-level dataset from the out-of-fold predictions.
+4. Train a Logistic Regression meta-learner.
+5. Compare against hard voting, soft voting and individual base models.
+6. Demonstrate the performance inflation that can occur if the meta-learner is trained on in-sample predictions.
