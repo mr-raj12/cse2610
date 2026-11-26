@@ -1,4 +1,4 @@
 ,in_sample_train_auc,oof_train_auc,test_auc
-Logistic Regression,0.7932,0.7887,0.8008
-Random Forest,0.9999,0.7715,0.7876
-SVM (RBF),0.8922,0.6965,0.7060
+Logistic Regression,0.7925,0.7888,0.8000
+Random Forest,0.9998,0.7765,0.7785
+SVM (RBF),0.8975,0.7007,0.6975

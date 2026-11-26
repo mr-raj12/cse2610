@@ -1,3 +1,3 @@
 ,estimated_roc_auc,test_roc_auc,estimated_f1,test_f1,test_log_loss,test_predicted_positives,coef_Logistic Regression,coef_Random Forest,coef_SVM (RBF),auc_gap
-Out-of-fold (correct),0.7902,0.8052,0.3496,0.3663,0.2717,355.0000,4.6888,2.3444,-0.9498,-0.0151
-In-sample (leaky),0.9999,0.7816,0.9801,0.4068,0.4743,547.0000,-1.6405,17.6929,-0.9709,0.2183
+Out-of-fold (correct),0.7926,0.8008,0.3561,0.3465,0.2747,342.0000,4.6389,2.4332,-0.9974,-0.0081
+In-sample (leaky),0.9998,0.7729,0.9776,0.3889,0.4846,548.0000,-1.5306,17.6141,-1.0519,0.2270
